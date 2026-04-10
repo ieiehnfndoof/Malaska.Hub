@@ -1,0 +1,131 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Malaska Hub (OneBlock)",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = "Malaska Hubâœ…",
+   LoadingSubtitle = "by Jogo",
+   ShowText = "Malaska Hub", -- for mobile users to unhide Rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCode)
+
+   DisableRayfieldPrompts = false,
+   DisableBuildWarnings = false, -- Prevents Rayfield from emitting warnings when the script has a version mismatch with the interface.
+
+   ConfigurationSaving = {
+      Enabled = False,
+      FolderName = nil, -- Create a custom folder for your hub/game
+      FileName = "Malaska Hub"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include Discord.gg/. E.g. Discord.gg/ABCD would be ABCD
+      RememberJoins = true -- Set this to false to make them join the Discord every time they load it up
+   },
+
+   KeySystem = false, -- Set this to true to use our key system
+   KeySettings = {
+      Title = "Untitled",
+      Subtitle = "Key System",
+      Note = "No method of obtaining the key is provided", -- Use this to tell the user how to get a key
+      FileName = "Key", -- It is recommended to use something unique, as other scripts using Rayfield may overwrite your key file
+      SaveKey = true, -- The user's key will be saved, but if you change the key, they will be unable to use your script
+      GrabKeyFromSite = false, -- If this is true, set Key below to the RAW site you would like Rayfield to get the key from
+      Key = {"Hello"} -- List of keys that the system will accept, can be RAW file links (pastebin, github, etc.) or simple strings ("hello", "key22")
+   }
+})
+
+local MainTab = Window:CreateTab("Unli MagnetsðŸ’¸", Nil) -- Title, Image
+local MainSection = MainTab:CreateSection("Main")
+
+local Button = MainTab:CreateButton({
+   Name = "Infinite magnet",
+   Callback = function()
+   while wait (0.1) do
+local args = {
+ "Infinity Magnet",
+ 0
+}
+game:GetService("ReplicatedStorage"):WaitForChild("PurchaseGeneral"):FireServer(unpack(args))
+            end
+
+   end,
+})
+
+
+local Button = MainTab:CreateButton({
+   Name = "Unlimited Farm Stand",
+   Callback = function()
+    while wait (0.1) do
+local args = {
+ "Farm Stand",
+ 0
+}
+game:GetService("ReplicatedStorage"):WaitForChild("PurchaseGeneral"):FireServer(unpack(args))
+            end
+   end,
+})
+
+local Button = MainTab:CreateButton({
+   Name = "Unlimited Watermelon Seeds",
+   Callback = function()
+ while wait (0.1) do
+local args = {
+ "Watermelon Seeds",
+ 0
+}
+game:GetService("ReplicatedStorage"):WaitForChild("PurchaseFarmStand"):FireServer(unpack(args))
+            end           
+   end,
+})
+
+
+local Button = MainTab:CreateButton({
+   Name = "Unlimited Money",
+   Callback = function()
+getgenv().AutoMoney = true  -- true = On false = Off
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local MagnetRemote = ReplicatedStorage:WaitForChild("Tutorial_MagnetActivated")
+local PickupRemote = ReplicatedStorage:WaitForChild("RequestLootPickup")
+
+spawn(function()
+    while AutoMoney do
+        pcall(function()
+            MagnetRemote:FireServer()
+        end)
+
+        local spamDuration = 1 -- seconds to spam pickup before spawning blocks again
+        local startTime = tick()
+        while tick() - startTime < spamDuration and AutoMoney do
+            for _, block in ipairs(workspace:GetChildren()) do
+                if block.Name == "OakLogDROP" then
+                    pcall(function()
+                        PickupRemote:InvokeServer(block)
+                    end)
+                end
+            end
+            task.wait()
+        end
+        task.wait()
+    end
+end)
+            
+   end,
+})
+
+
+local Button = MainTab:CreateButton({
+   Name = "Unli MedKit",
+   Callback = function()
+   while wait (0.1) do
+local args = {
+	"Medkit",
+	0
+}
+game:GetService("ReplicatedStorage"):WaitForChild("PurchaseGeneral"):FireServer(unpack(args))
+            end
+   end,
+})
